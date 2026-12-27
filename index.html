@@ -1,201 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awake Utilities — All-in-One Discord Bot</title>
-  <script src="https://tailwindcss.com"></script>
-  <style>
-    body {
-      background-color: #0b0d13;
-      color: #f3f4f6;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    .glass-card {
-      background: rgba(23, 27, 38, 0.75);
-      border: 1px solid rgba(139, 92, 246, 0.2);
-      backdrop-filter: blur(12px);
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .tab-content {
-      display: none;
-    }
-    .tab-content.active {
-      display: block;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awake Utilities — Next-Gen Discord App</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root {
+  --bg: #050508;
+  --surface: rgba(18, 19, 28, 0.72);
+  --surface-hover: rgba(28, 30, 44, 0.88);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(139, 92, 246, 0.45);
+  --primary: #6366f1;
+  --accent: #a855f7;
+  --cyan: #22d3ee;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+h1, h2, h3, .brand-font { font-family: 'Space Grotesk', sans-serif; }
+
+/* Aurora Mesh Background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.2), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.12), transparent 45%);
+  filter: blur(40px);
+}
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* Floating Pill Navbar */
+.nav-wrap {
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  padding: 0 16px;
+}
+nav {
+  max-width: 960px;
+  margin: 0 auto;
+  background: rgba(12, 13, 20, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 14px 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--text);
+}
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7, #22d3ee);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+}
+.logo-text { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+.badge-app {
+  background: #5865F2;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+}
+.nav-pills {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.04);
+  padding: 4px;
+  border-radius: 999px;
+}
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.nav-btn:hover { color: #fff; }
+.nav-btn.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+/* Container & Tabs */
+main {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 44px 18px 64px;
+  flex: 1;
+}
+.tab { display: none; }
+.tab.active { display: block; animation: rise 0.35s ease; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.grad-text {
+  background: linear-gradient(90deg, #818cf8, #c084fc, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 540px;
+  margin: 0 auto 28px;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-glow {
+  background: linear-gradient(135deg, #5865F2, #8b5cf6);
+  color: #fff;
+  box-shadow: 0 10px 30px -6px rgba(99, 102, 241, 0.65);
+}
+.btn-glow:hover { box-shadow: 0 14px 36px -4px rgba(139, 92, 246, 0.8); }
+.btn-glass {
+  background: var(--surface);
+  color: #fff;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.btn-glass:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.2); }
+
+/* Bento Grid */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+@media (max-width: 768px) {
+  .span-7, .span-5, .span-6 { grid-column: span 12; }
+}
+.icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.card h3 { font-size: 19px; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+/* Live Discord Preview Card */
+.discord-mock {
+  background: #14161f;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.embed {
+  border-left: 3px solid #8b5cf6;
+  background: rgba(255,255,255,0.03);
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+.mock-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.mock-btn {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #5865F2;
+  color: #fff;
+}
+.mock-btn.sec { background: #2b2d31; color: #e2e8f0; }
+
+/* Interactive Commands */
+.cmd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.cmd-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cmd-item:hover { border-color: var(--cyan); background: rgba(34,211,238,0.05); }
+.cmd-name { color: #a5b4fc; font-weight: 700; font-family: monospace; font-size: 14px; }
+.cmd-desc { color: var(--muted); font-size: 12.5px; display: block; margin-top: 2px; }
+.copy-tag {
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.06);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Legal Cards */
+.legal-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.legal-card h1 { font-size: 28px; margin-bottom: 6px; }
+.legal-meta { color: var(--muted); font-size: 12.5px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.legal-block { margin-bottom: 20px; }
+.legal-block h3 { font-size: 16px; color: #e2e8f0; margin-bottom: 6px; }
+.legal-block p, .legal-block li { color: var(--muted); font-size: 14px; }
+.legal-block ul { padding-left: 18px; margin-top: 6px; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+.footer-links button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+}
+.footer-links button:hover { color: #fff; }
+</style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-violet-600 selection:text-white">
+<body>
 
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 glass-card border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <button onclick="showTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center font-bold text-white shadow-lg shadow-violet-500/20">
-          A
-        </div>
-        <span class="font-bold text-lg tracking-tight text-white">Awake Utilities</span>
-      </button>
+<div class="aurora"></div>
+<div class="grid-overlay"></div>
 
-      <div class="flex items-center gap-4 text-sm font-medium text-gray-300">
-        <button onclick="showTab('home')" id="nav-home" class="text-violet-400 hover:text-white transition">Home</button>
-        <button onclick="showTab('tos')" id="nav-tos" class="hover:text-white transition">Terms</button>
-        <button onclick="showTab('privacy')" id="nav-privacy" class="hover:text-white transition">Privacy</button>
-      </div>
+<div class="nav-wrap">
+  <nav>
+    <button class="logo" onclick="openTab('home')">
+      <div class="logo-icon">A</div>
+      <span class="logo-text brand-font">Awake Utilities</span>
+      <span class="badge-app">✓ APP</span>
+    </button>
+    <div class="nav-pills">
+      <button class="nav-btn active" id="nav-home" onclick="openTab('home')">Home</button>
+      <button class="nav-btn" id="nav-tos" onclick="openTab('tos')">Terms</button>
+      <button class="nav-btn" id="nav-privacy" onclick="openTab('privacy')">Privacy</button>
     </div>
   </nav>
+</div>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-10">
-
-    <!-- HOME SECTION -->
-    <section id="tab-home" class="tab-content active space-y-14">
+<main>
+  <!-- HOME -->
+  <section id="tab-home" class="tab active">
+    <div class="hero">
+      <div class="status-pill"><span class="dot"></span> Verified Discord App • Online 24/7</div>
+      <h1>Next-gen power for your <span class="grad-text">Discord server.</span></h1>
+      <p>Clean slash commands, instant AI answers, button giveaways, and multiplayer mini-games—built for speed and zero clutter.</p>
+      <div class="cta-row">
       
-      <!-- Hero -->
-      <div class="text-center max-w-2xl mx-auto space-y-6 pt-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-semibold tracking-wide uppercase">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Verified Discord App
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          Supercharge your server with <span class="gradient-text">Awake Utilities</span>
-        </h1>
-
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
-          A fast, modern all-in-one Discord bot built for effortless server moderation, interactive mini-games, giveaways, and smart AI chat.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <!-- REPLACE YOUR_BOT_INVITE_URL BELOW -->
-          <a href="https://discordapp.com/oauth2/authorize?client_id=1567176060284567612&scope=bot&permissions=2146958847" target="_blank" rel="noopener noreferrer"
-             class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-violet-600/25 transition transform active:scale-95 text-center">
-            + Add to Discord
-          </a>
-
-          <!-- REPLACE YOUR_SUPPORT_SERVER_URL BELOW -->
-          <a href="https://discord.gg/muATDa6fJe" target="_blank" rel="noopener noreferrer"
-             class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card hover:bg-white/10 text-gray-200 font-semibold transition text-center">
-            Join Support Server
-          </a>
-        </div>
-      </div>
-
-      <!-- Features Grid -->
-      <div class="space-y-6">
-        <div class="text-center">
-          <h2 class="text-2xl font-bold text-white">Everything your community needs</h2>
-          <p class="text-gray-400 text-sm mt-1">Designed with clean slash commands and button interactions</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="glass-card p-6 rounded-2xl space-y-2">
-            <div class="text-2xl">🛡️</div>
-            <h3 class="text-lg font-bold text-white">Smart Moderation</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Keep your community safe with fast ban, kick, timeout, warn, and message purge slash commands.
-            </p>
-          </div>
-
-          <div class="glass-card p-6 rounded-2xl space-y-2">
-            <div class="text-2xl">🤖</div>
-            <h3 class="text-lg font-bold text-white">AI Chat Assistant</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Ask questions, generate ideas, and chat directly inside Discord using Awake Utilities' built-in AI commands.
-            </p>
-          </div>
-
-          <div class="glass-card p-6 rounded-2xl space-y-2">
-            <div class="text-2xl">🎉</div>
-            <h3 class="text-lg font-bold text-white">One-Click Giveaways</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Host smooth, button-powered giveaways with automatic winner picking and custom durations.
-            </p>
-          </div>
-
-          <div class="glass-card p-6 rounded-2xl space-y-2">
-            <div class="text-2xl">🎮</div>
-            <h3 class="text-lg font-bold text-white">Interactive Mini-Games</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Keep members active with interactive button games like Tic-Tac-Toe, win tracking, and fun utilities.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Commands Preview -->
-      <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
-        <h2 class="text-xl font-bold text-white">Popular Slash Commands</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-            <code class="text-violet-400 font-semibold">/help</code>
-            <span class="text-gray-400">View all bot commands</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-            <code class="text-violet-400 font-semibold">/ai</code>
-            <span class="text-gray-400">Chat with Awake AI</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-            <code class="text-violet-400 font-semibold">/giveaway</code>
-            <span class="text-gray-400">Start a button giveaway</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-            <code class="text-violet-400 font-semibold">/tictactoe</code>
-            <span class="text-gray-400">Play Tic-Tac-Toe with friends</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-            <code class="text-violet-400 font-semibold">/ban & /kick</code>
-            <span class="text-gray-400">Moderate server members</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
-            <code class="text-violet-400 font-semibold">/userinfo</code>
-            <span class="text-gray-400">Check member & server stats</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TERMS OF SERVICE SECTION -->
-    <section id="tab-tos" class="tab-content max-w-3xl mx-auto glass-card p-6 sm:p-8 rounded-2xl space-y-5">
-      <div class="border-b border-white/10 pb-4">
-        <h1 class="text-2xl sm:text-3xl font-bold text-white">Terms of Service</h1>
-        <p class="text-gray-400 text-xs mt-1">Last Updated: December 2026</p>
-      </div>
-
-      <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
-        <div>
-          <h2 class="text-base font-semibold text-white mb-1">1. Acceptance of Terms</h2>
-          <p>By inviting or using <strong>Awake Utilities</strong> ("the Bot") in your Discord server, you agree to comply with these Terms of Service as well as Discord's Terms of Service and Community Guidelines.</p>
-        </div>
-
-        <div>
-          <h2 class="text-base font-semibold text-white mb-1">2. Acceptable Use</h2>
-          <p>You agree not to misuse the Bot, exploit bugs, spam commands to disrupt service, or use the Bot's AI or utility features to generate harmful, illegal, or abusive content.</p>
-        </div>
-
-        <div>
-          <h2 class="text-base font-semibold text-white mb-1">3. Availability & Modifications</h2>
-          <p>Awake Utilities is provided "as is" without warranties of uninterrupted uptime. We reserve the right to update, modify, or discontinue any features or restrict access to users or servers that violate these terms.</p>
-        </div>
-
-        <div>
-          <h2 class="text-base font-semibold text-white mb-1">4. Contact</h2>
-          <p>If you have questions regarding these Terms, please reach out through our official Discord Support Server.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRIVACY POLICY SECTION -->
-    <section id="tab-privacy" class="tab-content max-w-3xl mx-auto glass-card p-6 sm:p-8 rounded-2xl space-y-5">
-      <div class="border-b border-white/10 pb-4">
-        <h1 class="text-2xl sm:text-3xl font-bold text-white">Privacy Policy</h1>
-        
