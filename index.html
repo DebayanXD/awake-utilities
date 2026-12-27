@@ -3,392 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Awake Utilities — Next-Gen Discord App</title>
+<title>Awake Utilities — Celestial Discord App</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root {
-  --bg: #050508;
-  --surface: rgba(18, 19, 28, 0.72);
-  --surface-hover: rgba(28, 30, 44, 0.88);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(139, 92, 246, 0.45);
-  --primary: #6366f1;
-  --accent: #a855f7;
-  --cyan: #22d3ee;
-  --text: #f8fafc;
-  --muted: #94a3b8;
+:root{
+  --bg:#090b16;
+  --panel:rgba(19,23,42,.82);
+  --gold:#e2c08d;
+  --gold-dim:rgba(226,192,141,.28);
+  --gold-glow:rgba(226,192,141,.45);
+  --celestial:#7dd3fc;
+  --electro:#c084fc;
+  --txt:#f4efe6;
+  --mut:#a5adc6;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-  line-height: 1.6;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  line-height:1.6;
+  overflow-x:hidden;
 }
-h1, h2, h3, .brand-font { font-family: 'Space Grotesk', sans-serif; }
+h1,h2,h3,.serif{font-family:'Cinzel',serif;letter-spacing:.03em}
 
-/* Aurora Mesh Background */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
+/* Celestia Starry Sky & Constellation Rings */
+.sky{
+  position:fixed;inset:0;z-index:-2;
   background:
-    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22), transparent 40%),
-    radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.2), transparent 42%),
-    radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.12), transparent 45%);
-  filter: blur(40px);
+    radial-gradient(circle at 50% -10%,rgba(125,211,252,.22),transparent 50%),
+    radial-gradient(circle at 85% 25%,rgba(192,132,252,.18),transparent 45%),
+    radial-gradient(circle at 15% 80%,rgba(226,192,141,.14),transparent 45%),
+    linear-gradient(180deg,#080a14 0%,#0e1226 100%);
 }
-.grid-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+.stars{
+  position:fixed;inset:0;z-index:-1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 70% 15%,var(--gold),transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%,var(--celestial),transparent),
+    radial-gradient(1px 1px at 85% 60%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 12% 85%,var(--gold),transparent);
+  background-size:320px 320px;
+  opacity:.65;
 }
-
-/* Floating Pill Navbar */
-.nav-wrap {
-  position: sticky;
-  top: 14px;
-  z-index: 100;
-  padding: 0 16px;
-}
-nav {
-  max-width: 960px;
-  margin: 0 auto;
-  background: rgba(12, 13, 20, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 10px 14px 10px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.55);
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  color: var(--text);
-}
-.logo-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1, #a855f7, #22d3ee);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 16px;
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
-}
-.logo-text { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
-.badge-app {
-  background: #5865F2;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 5px;
-  letter-spacing: 0.04em;
-}
-.nav-pills {
-  display: flex;
-  gap: 4px;
-  background: rgba(255,255,255,0.04);
-  padding: 4px;
-  border-radius: 999px;
-}
-.nav-btn {
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.nav-btn:hover { color: #fff; }
-.nav-btn.active {
-  background: rgba(255,255,255,0.12);
-  color: #fff;
+.ring{
+  position:fixed;top:-220px;left:50%;transform:translateX(-50%);
+  width:680px;height:680px;border-radius:50%;
+  border:1px solid rgba(226,192,141,.12);
+  box-shadow:inset 0 0 60px rgba(125,211,252,.06);
+  z-index:-1;pointer-events:none;
 }
 
-/* Container & Tabs */
-main {
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 44px 18px 64px;
-  flex: 1;
+/* Top Ornate Bar */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,14,27,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--gold-dim);
 }
-.tab { display: none; }
-.tab.active { display: block; animation: rise 0.35s ease; }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+nav{
+  max-width:960px;margin:0 auto;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-
-/* Hero Section */
-.hero {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 56px;
+.brand{
+  display:flex;align-items:center;gap:10px;
+  background:none;border:none;color:var(--txt);cursor:pointer;
 }
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.28);
-  color: #67e8f9;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 20px;
+.vision{
+  width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#bae6fd,#6366f1 65%,#312e81);
+  border:2px solid var(--gold);
+  box-shadow:0 0 15px var(--gold-glow);
+  display:grid;place-items:center;
+  font-family:'Cinzel',serif;font-weight:800;color:#fff;font-size:16px;
 }
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22d3ee;
-  box-shadow: 0 0 10px #22d3ee;
+.brand-name{font-family:'Cinzel',serif;font-weight:700;font-size:16px;color:var(--gold)}
+.tabs{display:flex;gap:6px}
+.tabs button{
+  background:rgba(255,255,255,.04);
+  border:1px solid transparent;
+  color:var(--mut);
+  font-size:12.5px;font-weight:600;
+  padding:7px 14px;border-radius:99px;cursor:pointer;transition:.2s;
 }
-.hero h1 {
-  font-size: clamp(2.2rem, 6vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin-bottom: 18px;
-}
-.grad-text {
-  background: linear-gradient(90deg, #818cf8, #c084fc, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.hero p {
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 540px;
-  margin: 0 auto 28px;
-}
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 26px;
-  border-radius: 14px;
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-}
-.btn:active { transform: scale(0.97); }
-.btn-glow {
-  background: linear-gradient(135deg, #5865F2, #8b5cf6);
-  color: #fff;
-  box-shadow: 0 10px 30px -6px rgba(99, 102, 241, 0.65);
-}
-.btn-glow:hover { box-shadow: 0 14px 36px -4px rgba(139, 92, 246, 0.8); }
-.btn-glass {
-  background: var(--surface);
-  color: #fff;
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-}
-.btn-glass:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.2); }
-
-/* Bento Grid */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 16px;
-  margin-bottom: 48px;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  backdrop-filter: blur(16px);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-.card:hover {
-  border-color: var(--border-glow);
-  transform: translateY(-2px);
-}
-.span-7 { grid-column: span 7; }
-.span-5 { grid-column: span 5; }
-.span-6 { grid-column: span 6; }
-@media (max-width: 768px) {
-  .span-7, .span-5, .span-6 { grid-column: span 12; }
-}
-.icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(99, 102, 241, 0.14);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  margin-bottom: 14px;
-}
-.card h3 { font-size: 19px; margin-bottom: 8px; }
-.card p { color: var(--muted); font-size: 14px; }
-
-/* Live Discord Preview Card */
-.discord-mock {
-  background: #14161f;
-  border-radius: 14px;
-  padding: 14px;
-  margin-top: 14px;
-  border: 1px solid rgba(255,255,255,0.06);
-}
-.embed {
-  border-left: 3px solid #8b5cf6;
-  background: rgba(255,255,255,0.03);
-  padding: 10px 12px;
-  border-radius: 0 8px 8px 0;
-  font-size: 12.5px;
-  color: #cbd5e1;
-}
-.mock-btns {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-.mock-btn {
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: #5865F2;
-  color: #fff;
-}
-.mock-btn.sec { background: #2b2d31; color: #e2e8f0; }
-
-/* Interactive Commands */
-.cmd-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.cmd-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 12px;
-}
-.cmd-item {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.cmd-item:hover { border-color: var(--cyan); background: rgba(34,211,238,0.05); }
-.cmd-name { color: #a5b4fc; font-weight: 700; font-family: monospace; font-size: 14px; }
-.cmd-desc { color: var(--muted); font-size: 12.5px; display: block; margin-top: 2px; }
-.copy-tag {
-  font-size: 11px;
-  color: var(--muted);
-  background: rgba(255,255,255,0.06);
-  padding: 4px 8px;
-  border-radius: 6px;
+.tabs button:hover{color:#fff}
+.tabs button.on{
+  background:rgba(226,192,141,.14);
+  border-color:var(--gold);
+  color:var(--gold);
 }
 
-/* Legal Cards */
-.legal-card {
-  max-width: 720px;
-  margin: 0 auto;
-}
-.legal-card h1 { font-size: 28px; margin-bottom: 6px; }
-.legal-meta { color: var(--muted); font-size: 12.5px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-.legal-block { margin-bottom: 20px; }
-.legal-block h3 { font-size: 16px; color: #e2e8f0; margin-bottom: 6px; }
-.legal-block p, .legal-block li { color: var(--muted); font-size: 14px; }
-.legal-block ul { padding-left: 18px; margin-top: 6px; }
+main{max-width:960px;width:100%;margin:0 auto;padding:42px 18px 64px;flex:1}
+.sec{display:none}.sec.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-/* Footer */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 18px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
+/* Hero */
+.hero{text-align:center;max-width:660px;margin:0 auto 48px}
+.crest{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 16px;border-radius:99px;
+  background:rgba(226,192,141,.08);
+  border:1px solid var(--gold-dim);
+  color:var(--gold);font-size:12px;font-weight:700;
+  margin-bottom:18px;
 }
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin-bottom: 8px;
+.hero h1{
+  font-size:clamp(2rem,5.5vw,3.3rem);
+  font-weight:800;line-height:1.15;margin-bottom:16px;
+  text-shadow:0 4px 24px rgba(0,0,0,.6);
 }
-.footer-links button {
-  background: none;
-  border: none;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 13px;
+.gold-grad{
+  background:linear-gradient(180deg,#fff7e6 0%,#e2c08d 55%,#b88c4a 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
-.footer-links button:hover { color: #fff; }
+.hero p{color:var(--mut);font-size:15.5px;margin-bottom:28px}
+
+/* Genshin-Style Buttons */
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{
+  padding:13px 28px;border-radius:99px;font-weight:700;font-size:14.5px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:9px;
+  transition:.2s;position:relative;
+}
+.btn:active{transform:scale(.97)}
+.btn-wish{
+  background:linear-gradient(180deg,#f5e3c3 0%,#d8b074 100%);
+  color:#1a150e;
+  border:2px solid #fff3db;
+  box-shadow:0 0 25px rgba(226,192,141,.45);
+}
+.btn-wish:hover{filter:brightness(1.06);box-shadow:0 0 32px rgba(226,192,141,.7)}
+.btn-guild{
+  background:rgba(19,23,42,.85);
+  color:var(--gold);
+  border:1.5px solid var(--gold);
+}
+.btn-guild:hover{background:rgba(226,192,141,.12)}
+
+/* Divider Ornament */
+.divider{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:34px 0;color:var(--gold);font-size:13px;opacity:.85;
+}
+.divider::before,.divider::after{
+  content:"";height:1px;flex:1;max-width:160px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+}
+
+/* Filigree Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:36px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--gold-dim);
+  border-radius:18px;padding:22px;
+  backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 14px 30px rgba(0,0,0,.45);
+  position:relative;
+}
+.card:hover{border-color:var(--gold)}
+.elem{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--celestial);margin-bottom:8px;
+}
+.card h3{font-size:18px;color:var(--gold);margin-bottom:6px}
+.card p{color:var(--mut);font-size:13.5px}
+
+/* Commands */
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.cmd{
+  background:rgba(9,11,22,.65);
+  border:1px solid var(--gold-dim);
+  border-radius:12px;padding:12px 14px;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;
+}
+.cmd:hover{border-color:var(--gold);background:rgba(226,192,141,.07)}
+.cmd code{color:var(--gold);font-weight:700;font-size:14px}
+.cmd span{color:var(--mut);font-size:12px;display:block}
+.cp{font-size:11px;border:1px solid var(--gold-dim);padding:3px 9px;border-radius:99px;color:var(--gold)}
+
+/* Legal */
+.legal h2{font-size:24px;color:var(--gold);margin-bottom:4px}
+.legal h4{font-size:15px;margin:16px 0 4px;color:#f4efe6}
+.legal p,.legal li{color:var(--mut);font-size:13.5px}
+.legal ul{padding-left:18px;margin-top:4px}
+
+footer{
+  border-top:1px solid var(--gold-dim);
+  background:rgba(9,11,22,.9);
+  padding:22px;text-align:center;color:var(--mut);font-size:12.5px;
+}
 </style>
 </head>
 <body>
+<div class="sky"></div>
+<div class="stars"></div>
+<div class="ring"></div>
 
-<div class="aurora"></div>
-<div class="grid-overlay"></div>
-
-<div class="nav-wrap">
+<header>
   <nav>
-    <button class="logo" onclick="openTab('home')">
-      <div class="logo-icon">A</div>
-      <span class="logo-text brand-font">Awake Utilities</span>
-      <span class="badge-app">✓ APP</span>
+    <button class="brand" onclick="go('home')">
+      <div class="vision">✦</div>
+      <span class="brand-name">AWAKE UTILITIES</span>
     </button>
-    <div class="nav-pills">
-      <button class="nav-btn active" id="nav-home" onclick="openTab('home')">Home</button>
-      <button class="nav-btn" id="nav-tos" onclick="openTab('tos')">Terms</button>
-      <button class="nav-btn" id="nav-privacy" onclick="openTab('privacy')">Privacy</button>
+    <div class="tabs">
+      <button id="b-home" class="on" onclick="go('home')">Overview</button>
+      <button id="b-tos" onclick="go('tos')">Terms</button>
+      <button id="b-privacy" onclick="go('privacy')">Privacy</button>
     </div>
   </nav>
-</div>
+</header>
 
 <main>
-  <!-- HOME -->
-  <section id="tab-home" class="tab active">
+  <section id="s-home" class="sec on">
     <div class="hero">
-      <div class="status-pill"><span class="dot"></span> Verified Discord App • Online 24/7</div>
-      <h1>Next-gen power for your <span class="grad-text">Discord server.</span></h1>
-      <p>Clean slash commands, instant AI answers, button giveaways, and multiplayer mini-games—built for speed and zero clutter.</p>
-      <div class="cta-row">
-      
+      <div class="crest">✦ VERIFIED DISCORD APP ✦</div>
+      <h1>Elevate Your Realm With <span class="gold-grad">Awake Utilities</span></h1>
+      <p>A celestial all-in-one Discord companion crafted for effortless server moderation, intelligent AI conversations, button giveaways, and interactive mini-games.</p>
+      <div class="btns">
+        <a class="btn btn-wish" href="https://discordapp.com" target="_blank" rel="noopener">✦ Invite to Server</a>
+        <a class="btn btn-guild" href="https://discord.gg/muATDa6fJe" target="_blank" rel="noopener">❖ Support Guild</a>
+      </div>
+    </div>
+
+    <div class="divider">❖ CORE BLESSINGS ❖</div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="elem">◈ Geo • Protection</div>
+        <h3>Guardian Moderation</h3>
+        <p>Keep order across your channels with swift slash commands for bans, kicks, timeouts, warnings, and bulk message purges.</p>
+      </div>
+      <div class="card">
+        <div class="elem" style="color:#c084fc">◈ Electro • Wisdom</div>
+        <h3>Celestial AI Chat</h3>
+        <p>Summon instant answers, brainstorm ideas, and converse directly inside Discord using Awake Utilities' built-in AI.</p>
+      </div>
+      <div class="card">
+        <div class="elem" style="color:#fbbf24">◈ Pyro • Rewards</div>
+        <h3>One-Tap Giveaways</h3>
+        <p>Launch sleek button-entry giveaways with custom timers, prize banners, and automatic random winner selection.</p>
+      </div>
+      <div class="card">
+        <div class="elem" style="color:#6ee7b7">◈ Anemo • Leisure</div>
+        <h3>Interactive Mini-Games</h3>
+        <p>Challenge fellow travelers to live button-based Tic-Tac-Toe duels with instant board updates and tracked win records.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:2px">✦ Command Archive <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--mut);font-weight:400">(Tap any command to copy)</span></h3>
+      <div class="cmds">
+        <div class="cmd" onclick="cp(this,'/help')"><div><code>/help</code><span>Open the command constellation</span></div><b class="cp">Copy</b></div>
+        <div class="cmd" onclick="cp(this,'/ai')"><div><code>/ai</code><span>Consult Awake AI</span></div><b class="cp">Copy</b></div>
+        
