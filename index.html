@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awake Utilities — All-in-One Discord Bot</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0b0d13;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .glass-card {
+      background: rgba(23, 27, 38, 0.75);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      backdrop-filter: blur(12px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-violet-600 selection:text-white">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 glass-card border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="showTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-blue-500 flex items-center justify-center font-bold text-white shadow-lg shadow-violet-500/20">
+          A
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white">Awake Utilities</span>
+      </button>
+
+      <div class="flex items-center gap-4 text-sm font-medium text-gray-300">
+        <button onclick="showTab('home')" id="nav-home" class="text-violet-400 hover:text-white transition">Home</button>
+        <button onclick="showTab('tos')" id="nav-tos" class="hover:text-white transition">Terms</button>
+        <button onclick="showTab('privacy')" id="nav-privacy" class="hover:text-white transition">Privacy</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-10">
+
+    <!-- HOME SECTION -->
+    <section id="tab-home" class="tab-content active space-y-14">
+      
+      <!-- Hero -->
+      <div class="text-center max-w-2xl mx-auto space-y-6 pt-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-semibold tracking-wide uppercase">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Verified Discord App
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Supercharge your server with <span class="gradient-text">Awake Utilities</span>
+        </h1>
+
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+          A fast, modern all-in-one Discord bot built for effortless server moderation, interactive mini-games, giveaways, and smart AI chat.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <!-- REPLACE YOUR_BOT_INVITE_URL BELOW -->
+          <a href="https://discordapp.com/oauth2/authorize?client_id=1567176060284567612&scope=bot&permissions=2146958847" target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-violet-600/25 transition transform active:scale-95 text-center">
+            + Add to Discord
+          </a>
+
+          <!-- REPLACE YOUR_SUPPORT_SERVER_URL BELOW -->
+          <a href="https://discord.gg/muATDa6fJe" target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card hover:bg-white/10 text-gray-200 font-semibold transition text-center">
+            Join Support Server
+          </a>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="space-y-6">
+        <div class="text-center">
+          <h2 class="text-2xl font-bold text-white">Everything your community needs</h2>
+          <p class="text-gray-400 text-sm mt-1">Designed with clean slash commands and button interactions</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-card p-6 rounded-2xl space-y-2">
+            <div class="text-2xl">🛡️</div>
+            <h3 class="text-lg font-bold text-white">Smart Moderation</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Keep your community safe with fast ban, kick, timeout, warn, and message purge slash commands.
+            </p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl space-y-2">
+            <div class="text-2xl">🤖</div>
+            <h3 class="text-lg font-bold text-white">AI Chat Assistant</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Ask questions, generate ideas, and chat directly inside Discord using Awake Utilities' built-in AI commands.
+            </p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl space-y-2">
+            <div class="text-2xl">🎉</div>
+            <h3 class="text-lg font-bold text-white">One-Click Giveaways</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Host smooth, button-powered giveaways with automatic winner picking and custom durations.
+            </p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl space-y-2">
+            <div class="text-2xl">🎮</div>
+            <h3 class="text-lg font-bold text-white">Interactive Mini-Games</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Keep members active with interactive button games like Tic-Tac-Toe, win tracking, and fun utilities.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Commands Preview -->
+      <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
+        <h2 class="text-xl font-bold text-white">Popular Slash Commands</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+            <code class="text-violet-400 font-semibold">/help</code>
+            <span class="text-gray-400">View all bot commands</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+            <code class="text-violet-400 font-semibold">/ai</code>
+            <span class="text-gray-400">Chat with Awake AI</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+            <code class="text-violet-400 font-semibold">/giveaway</code>
+            <span class="text-gray-400">Start a button giveaway</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+            <code class="text-violet-400 font-semibold">/tictactoe</code>
+            <span class="text-gray-400">Play Tic-Tac-Toe with friends</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+            <code class="text-violet-400 font-semibold">/ban & /kick</code>
+            <span class="text-gray-400">Moderate server members</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5">
+            <code class="text-violet-400 font-semibold">/userinfo</code>
+            <span class="text-gray-400">Check member & server stats</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMS OF SERVICE SECTION -->
+    <section id="tab-tos" class="tab-content max-w-3xl mx-auto glass-card p-6 sm:p-8 rounded-2xl space-y-5">
+      <div class="border-b border-white/10 pb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-white">Terms of Service</h1>
+        <p class="text-gray-400 text-xs mt-1">Last Updated: December 2026</p>
+      </div>
+
+      <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
+        <div>
+          <h2 class="text-base font-semibold text-white mb-1">1. Acceptance of Terms</h2>
+          <p>By inviting or using <strong>Awake Utilities</strong> ("the Bot") in your Discord server, you agree to comply with these Terms of Service as well as Discord's Terms of Service and Community Guidelines.</p>
+        </div>
+
+        <div>
+          <h2 class="text-base font-semibold text-white mb-1">2. Acceptable Use</h2>
+          <p>You agree not to misuse the Bot, exploit bugs, spam commands to disrupt service, or use the Bot's AI or utility features to generate harmful, illegal, or abusive content.</p>
+        </div>
+
+        <div>
+          <h2 class="text-base font-semibold text-white mb-1">3. Availability & Modifications</h2>
+          <p>Awake Utilities is provided "as is" without warranties of uninterrupted uptime. We reserve the right to update, modify, or discontinue any features or restrict access to users or servers that violate these terms.</p>
+        </div>
+
+        <div>
+          <h2 class="text-base font-semibold text-white mb-1">4. Contact</h2>
+          <p>If you have questions regarding these Terms, please reach out through our official Discord Support Server.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY SECTION -->
+    <section id="tab-privacy" class="tab-content max-w-3xl mx-auto glass-card p-6 sm:p-8 rounded-2xl space-y-5">
+      <div class="border-b border-white/10 pb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-white">Privacy Policy</h1>
+        
